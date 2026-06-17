@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 기반 복합민원 자동분류 및 서류 사전검토 — 화면 목업</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css" />
+<style>
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f4f3ee;
+    --color-background-tertiary: #eceae2;
+    --color-background-info: #e6f1fb;
+    --color-background-success: #e1f5ee;
+    --color-background-warning: #faeeda;
+    --color-background-danger: #fcebeb;
+    --color-text-primary: #1a1a18;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-text-info: #185fa5;
+    --color-text-success: #0f6e56;
+    --color-text-warning: #854f0b;
+    --color-text-danger: #a32d2d;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --color-border-info: #378add;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #21201c;
+      --color-background-secondary: #2c2b27;
+      --color-background-tertiary: #1a1916;
+      --color-background-info: #0c447c;
+      --color-background-success: #085041;
+      --color-background-warning: #633806;
+      --color-background-danger: #791f1f;
+      --color-text-primary: #f1efe8;
+      --color-text-secondary: #b4b2a9;
+      --color-text-tertiary: #888780;
+      --color-text-info: #b5d4f4;
+      --color-text-success: #9fe1cb;
+      --color-text-warning: #fac775;
+      --color-text-danger: #f7c1c1;
+      --color-border-tertiary: rgba(255,255,255,0.14);
+      --color-border-secondary: rgba(255,255,255,0.26);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    line-height: 1.7;
+    padding: 32px 16px 64px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+  .page > header { text-align: center; margin-bottom: 8px; }
+  .page > header h1 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+  .page > header p { font-size: 14px; color: var(--color-text-secondary); margin: 0; }
+  section { margin-top: 40px; }
+  section > h2 { font-size: 18px; font-weight: 500; margin: 0 0 4px; }
+  section > .lead { font-size: 14px; color: var(--color-text-secondary); margin: 0 0 14px; }
+  .frame-wrap { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 12px; }
+  .frame { background: var(--color-background-primary); border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); overflow: hidden; }
+  .chrome { display:flex; align-items:center; gap:8px; padding:10px 14px; background: var(--color-background-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .dot { width:10px; height:10px; border-radius:50%; }
+  .url { flex:1; margin-left:8px; background: var(--color-background-primary); border:0.5px solid var(--color-border-tertiary); border-radius:999px; font-size:12px; color: var(--color-text-tertiary); padding:5px 12px; }
+  input { font-family: inherit; }
+  button { font-family: inherit; cursor: pointer; background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 8px 14px; font-size: 13px; color: var(--color-text-primary); }
+  button:hover:not(:disabled) { background: var(--color-background-secondary); }
+  .notes { margin-top: 14px; background: var(--color-background-primary); border:0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 18px; }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .notes li { font-size: 13.5px; color: var(--color-text-secondary); margin: 4px 0; }
+  .notes li strong { color: var(--color-text-primary); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>AI 기반 복합민원 자동분류 및 서류 사전검토</h1>
+    <p>화면 목업 — 메인 화면 / 기능 1 소관부서 자동분류 / 기능 2 서류 사전검토</p>
+  </header>
+
+  <!-- ============ 1. 메인화면 ============ -->
+  <section>
+    <h2>1. 메인화면 (서비스 진입 화면)</h2>
+    <p class="lead">민원 내용 입력 한 번으로 부서 매칭과 서류 점검까지 연결되는 통합 진입 화면</p>
+
+    <div class="frame-wrap">
+      <div class="frame">
+        <div class="chrome">
+          <span class="dot" style="background:#F0997B;"></span>
+          <span class="dot" style="background:#FAC775;"></span>
+          <span class="dot" style="background:#9FE1CB;"></span>
+          <div class="url">minwon-ai.go.kr</div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom: 0.5px solid var(--color-border-tertiary);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <i class="ti ti-building-community" style="font-size:22px; color: var(--color-text-info);"></i>
+            <span style="font-weight:500; font-size:15px;">스마트 민원 AI</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:18px; font-size:13px; color: var(--color-text-secondary);">
+            <span>민원신청</span><span>처리현황</span><span>이용안내</span>
+            <i class="ti ti-user-circle" style="font-size:20px;"></i>
+          </div>
+        </div>
+
+        <div style="padding: 30px 20px 24px; text-align:center;">
+          <span style="display:inline-block; background: var(--color-background-info); color: var(--color-text-info); font-size:12px; padding:4px 12px; border-radius:999px; margin-bottom:14px;">AI 민원 도우미</span>
+          <h1 style="font-size:22px; font-weight:500; margin:0 0 8px;">복합민원, AI가 부서를 찾고 서류까지 점검합니다</h1>
+          <p style="font-size:14px; color: var(--color-text-secondary); margin:0 0 20px;">민원 내용만 입력하면 소관부서 자동 매칭과 제출 서류 사전 검토를 한 번에</p>
+          <div style="display:flex; align-items:center; gap:8px; max-width:520px; margin:0 auto; background: var(--color-background-primary); border:0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-lg); padding:6px 6px 6px 14px;">
+            <i class="ti ti-edit" style="font-size:18px; color: var(--color-text-tertiary);"></i>
+            <input type="text" placeholder="신청하실 민원 내용을 입력하세요" style="flex:1; border:none; background:transparent; color: var(--color-text-primary); font-size:14px; outline:none;" />
+            <button style="white-space:nowrap;">민원 작성</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap:12px; padding: 0 20px 18px;">
+          <div style="border:0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding:16px;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="width:36px;height:36px;border-radius: var(--border-radius-md); background: var(--color-background-info); display:flex;align-items:center;justify-content:center;">
+                <i class="ti ti-route" style="font-size:20px; color: var(--color-text-info);"></i>
+              </span>
+              <span style="font-weight:500; font-size:14px;">AI 소관부서 자동분류</span>
+            </div>
+            <p style="font-size:13px; color: var(--color-text-secondary); margin:0; line-height:1.6;">민원 내용과 첨부서류를 분석해 가장 적합한 소관부서를 추천하고, 공동 소관까지 자동 매칭합니다.</p>
+          </div>
+          <div style="border:0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding:16px;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span style="width:36px;height:36px;border-radius: var(--border-radius-md); background: var(--color-background-success); display:flex;align-items:center;justify-content:center;">
+                <i class="ti ti-file-check" style="font-size:20px; color: var(--color-text-success);"></i>
+              </span>
+              <span style="font-weight:500; font-size:14px;">AI 서류 사전검토</span>
+            </div>
+            <p style="font-size:13px; color: var(--color-text-secondary); margin:0; line-height:1.6;">법령·편람 기준으로 필수 기재사항 누락과 구비서류 미비를 실시간 확인해 제출 전에 안내합니다.</p>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:1px; background: var(--color-border-tertiary); border-top:0.5px solid var(--color-border-tertiary);">
+          <div style="background: var(--color-background-primary); padding:14px; text-align:center;">
+            <p style="font-size:13px; color: var(--color-text-secondary); margin:0 0 4px;">평균 처리시간</p>
+            <p style="font-size:20px; font-weight:500; margin:0;">▼ 42%</p>
+          </div>
+          <div style="background: var(--color-background-primary); padding:14px; text-align:center;">
+            <p style="font-size:13px; color: var(--color-text-secondary); margin:0 0 4px;">서류 보완요청</p>
+            <p style="font-size:20px; font-weight:500; margin:0;">▼ 38%</p>
+          </div>
+          <div style="background: var(--color-background-primary); padding:14px; text-align:center;">
+            <p style="font-size:13px; color: var(--color-text-secondary); margin:0 0 4px;">부서매칭 정확도</p>
+            <p style="font-size:20px; font-weight:500; margin:0;">96%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <ul>
+        <li><strong>상단 헤더</strong> — 서비스 로고·명칭과 민원신청/처리현황/이용안내 메뉴, 로그인 영역</li>
+        <li><strong>히어로 영역</strong> — 핵심 가치를 한 줄로 전달, 민원 내용을 바로 입력하는 검색형 입력창</li>
+        <li><strong>주요 기능 카드 2종</strong> — 소관부서 자동분류 / 서류 사전검토 진입점</li>
+        <li><strong>하단 성과 지표</strong> — 처리시간 단축률·보완요청 감소율·매칭 정확도</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2. 기능 1 ============ -->
+  <section>
+    <h2>2. 기능 1 — AI 소관부서 자동분류</h2>
+    <p class="lead">민원 내용·첨부서류 분석 → 주관/공동소관 부서 자동 추천 (신뢰도 표기)</p>
+
+    <div class="frame-wrap">
+      <div class="frame">
+        <div class="chrome">
+          <span class="dot" style="background:#F0997B;"></span>
+          <span class="dot" style="background:#FAC775;"></span>
+          <span class="dot" style="background:#9FE1CB;"></span>
+          <div class="url">minwon-ai.go.kr/classify</div>
+        </div>
+
+        <div style="padding:16px 20px; border-bottom: 0.5px solid var(--color-border-tertiary);">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <i class="ti ti-route" style="font-size:20px; color: var(--color-text-info);"></i>
+            <span style="font-weight:500; font-size:15px;">AI 소관부서 자동분류</span>
+            <span style="margin-left:auto; font-size:12px; color: var(--color-text-secondary); display:flex; align-items:center; gap:4px;"><i class="ti ti-circle-filled" style="font-size:9px; color: var(--color-text-success);"></i>분석 완료</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1px; background: var(--color-border-tertiary);">
+          <div style="background: var(--color-background-primary); padding:18px 20px;">
+            <p style="font-size:12px; color: var(--color-text-tertiary); margin:0 0 8px;">입력한 민원 내용</p>
+            <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding:12px; font-size:13px; line-height:1.6; margin-bottom:14px;">우리 집 앞 도로가 침수되고 인근 하천 정비가 필요합니다. 가로등도 일부 꺼져 있어 야간 통행이 위험합니다.</div>
+            <p style="font-size:12px; color: var(--color-text-tertiary); margin:0 0 8px;">첨부서류</p>
+            <div style="display:flex; align-items:center; gap:8px; border:0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding:9px 12px; font-size:13px;">
+              <i class="ti ti-photo" style="font-size:18px; color: var(--color-text-secondary);"></i>현장사진_도로침수.jpg
+              <i class="ti ti-check" style="font-size:16px; color: var(--color-text-success); margin-left:auto;"></i>
+            </div>
+          </div>
+
+          <div style="background: var(--color-background-primary); padding:18px 20px;">
+            <p style="font-size:12px; color: var(--color-text-tertiary); margin:0 0 10px;">AI 추천 소관부서</p>
+            <div style="border:2px solid var(--color-border-info); border-radius: var(--border-radius-lg); padding:13px; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                <span style="font-weight:500; font-size:14px;">건설도로과</span>
+                <span style="background: var(--color-background-info); color: var(--color-text-info); font-size:11px; padding:3px 9px; border-radius:999px;">주관 · 94%</span>
+              </div>
+              <p style="font-size:12px; color: var(--color-text-secondary); margin:0; line-height:1.5;">도로 침수·가로등 유지보수 소관</p>
+            </div>
+            <div style="border:0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding:13px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                <span style="font-weight:500; font-size:14px;">하천관리과</span>
+                <span style="background: var(--color-background-secondary); color: var(--color-text-secondary); font-size:11px; padding:3px 9px; border-radius:999px;">공동소관 · 81%</span>
+              </div>
+              <p style="font-size:12px; color: var(--color-text-secondary); margin:0; line-height:1.5;">인근 하천 정비 관련 협조 부서</p>
+            </div>
+            <button style="width:100%; margin-top:14px;">이 부서로 접수하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <ul>
+        <li><strong>좌측 입력 영역</strong> — 민원 내용과 첨부서류를 그대로 표시해 AI 판단 근거를 투명하게 제시</li>
+        <li><strong>우측 분석 결과</strong> — 주관 부서를 신뢰도(%)와 함께 강조, 공동소관 부서를 별도 노출</li>
+        <li><strong>신뢰도 표기</strong> — 부서별 매칭 점수를 제공해 담당자가 검토·조정 가능</li>
+        <li><strong>하단 액션</strong> — 추천 결과를 그대로 접수에 반영</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3. 기능 2 ============ -->
+  <section>
+    <h2>3. 기능 2 — AI 서류 사전검토</h2>
+    <p class="lead">법령·편람 기반 실시간 서류 점검 → 누락·미비 항목 사전 안내</p>
+
+    <div class="frame-wrap">
+      <div class="frame">
+        <div class="chrome">
+          <span class="dot" style="background:#F0997B;"></span>
+          <span class="dot" style="background:#FAC775;"></span>
+          <span class="dot" style="background:#9FE1CB;"></span>
+          <div class="url">minwon-ai.go.kr/doc-check</div>
+        </div>
+
+        <div style="padding:16px 20px; border-bottom: 0.5px solid var(--color-border-tertiary);">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <i class="ti ti-file-check" style="font-size:20px; color: var(--color-text-success);"></i>
+            <span style="font-weight:500; font-size:15px;">AI 서류 사전검토</span>
+            <span style="margin-left:auto; font-size:12px; color: var(--color-text-secondary);">법령·편람 기준 실시간 점검</span>
+          </div>
+        </div>
+
+        <div style="padding:16px 20px;">
+          <div style="display:flex; align-items:center; gap:10px; border:1px dashed var(--color-border-secondary); border-radius: var(--border-radius-md); padding:11px 14px; margin-bottom:16px;">
+            <i class="ti ti-cloud-upload" style="font-size:20px; color: var(--color-text-secondary);"></i>
+            <span style="font-size:13px;">건축허가신청서.pdf · 토지대장.pdf</span>
+            <span style="margin-left:auto; font-size:12px; color: var(--color-text-success);">업로드 완료</span>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <span style="font-size:13px; color: var(--color-text-secondary);">검토 결과 4건 중 2건 확인 필요</span>
+            <span style="font-size:12px; background: var(--color-background-warning); color: var(--color-text-warning); padding:3px 10px; border-radius:999px;">제출 전 보완 권장</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; gap:10px; align-items:flex-start; border:0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding:11px 13px;">
+              <i class="ti ti-circle-check" style="font-size:18px; color: var(--color-text-success); margin-top:1px;"></i>
+              <div><p style="font-size:13px; margin:0; font-weight:500;">신청인 인적사항 기재</p><p style="font-size:12px; color: var(--color-text-secondary); margin:2px 0 0;">필수 기재사항 충족</p></div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start; border:0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding:11px 13px;">
+              <i class="ti ti-circle-check" style="font-size:18px; color: var(--color-text-success); margin-top:1px;"></i>
+              <div><p style="font-size:13px; margin:0; font-weight:500;">토지대장 첨부</p><p style="font-size:12px; color: var(--color-text-secondary); margin:2px 0 0;">구비서류 확인</p></div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start; border:0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding:11px 13px; background: var(--color-background-warning);">
+              <i class="ti ti-alert-triangle" style="font-size:18px; color: var(--color-text-warning); margin-top:1px;"></i>
+              <div><p style="font-size:13px; margin:0; font-weight:500; color: var(--color-text-warning);">설계도서 항목 미기재</p><p style="font-size:12px; color: var(--color-text-warning); margin:2px 0 0;">건축법 시행규칙상 필수 기재사항이 비어 있습니다.</p></div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:flex-start; border:0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding:11px 13px; background: var(--color-background-danger);">
+              <i class="ti ti-file-alert" style="font-size:18px; color: var(--color-text-danger); margin-top:1px;"></i>
+              <div><p style="font-size:13px; margin:0; font-weight:500; color: var(--color-text-danger);">인감증명서 미첨부</p><p style="font-size:12px; color: var(--color-text-danger); margin:2px 0 0;">구비서류 누락 — 발급 후 추가 업로드가 필요합니다.</p></div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <button style="flex:1;">보완 안내 보기</button>
+            <button disabled style="flex:1; opacity:0.5; cursor:not-allowed;">제출하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <ul>
+        <li><strong>업로드 영역</strong> — 서류를 올리면 즉시 분석 시작, 업로드 상태 표시</li>
+        <li><strong>결과 요약 바</strong> — 보완 필요 건수와 "제출 전 보완 권장" 배지를 상단에 노출</li>
+        <li><strong>항목별 체크리스트</strong> — 초록(충족) → 노랑(필수 기재 누락) → 빨강(구비서류 미비) 신호등, 근거 법령·편람 안내</li>
+        <li><strong>하단 액션</strong> — 보완 전까지 제출 버튼 비활성화로 불완전 서류 접수 사전 차단</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
